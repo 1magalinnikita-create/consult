@@ -74,10 +74,6 @@ img{max-width:100%;display:block}
 @keyframes graphAreaReveal{0%{opacity:0;clip-path:inset(100% 0 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
 @keyframes dotPop{to{opacity:1;transform:scale(1)}}
 @keyframes gridFade{to{opacity:1}}
-.hero-badge{opacity:0;transform:translateX(40px) scale(.9)}
-.hero-badge-1{animation:badgeFly .7s cubic-bezier(.34,1.56,.64,1) 2s forwards}
-.hero-badge-2{animation:badgeFly .7s cubic-bezier(.34,1.56,.64,1) 2.4s forwards}
-@keyframes badgeFly{to{opacity:1;transform:translateX(0) scale(1)}}
 .bg-wave{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
 
 /* ═══ TYPOGRAPHY ═══ */
@@ -100,13 +96,17 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
 .arrow-icon{display:inline-block}
 
 /* ═══ HERO ═══ */
-.hero{padding:150px 0 80px;text-align:center;min-height:92vh;display:flex;align-items:center}
+.hero{padding:150px 0 80px;text-align:center;min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-outer{position:relative}
+.hero-badge{position:absolute;z-index:10;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:50px;background:rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.95rem;letter-spacing:.02em;white-space:nowrap;animation:badgeFloat 4s ease-in-out infinite}
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.hero-badge-1{right:8%;top:35%;animation-delay:0s}
+.hero-badge-2{right:5%;top:55%;animation-delay:2s}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);text-transform:uppercase;margin-bottom:18px}
 .hero-sub{font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--fg2);max-width:540px;margin:0 auto 32px;line-height:1.7}
 .hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:36px}
 .hero-tag{padding:7px 16px;border-radius:100px;font-size:.78rem;font-weight:600;background:var(--blue-s);color:var(--blue);border:1px solid var(--blue-b)}
-.hero-badge{position:absolute;background:rgba(255,255,255,.95);color:var(--dark);font-family:var(--d);font-weight:800;font-size:.78rem;padding:8px 18px;border-radius:20px;box-shadow:0 4px 24px rgba(0,0,0,.3);white-space:nowrap;z-index:3;pointer-events:none}
-.hero-badge::before{content:'';position:absolute;top:50%;left:-4px;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(139,172,208,.5);transform:translateY(-50%)}
 
 /* ═══ STATS STRIP ═══ */
 .stats-strip{padding:0;margin-top:-1px}
@@ -135,14 +135,17 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
 
 /* ═══ MESSAGES ═══ */
 .msg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.msg-bubble{background:rgba(255,255,255,.97);border-radius:18px 18px 18px 4px;padding:18px 22px;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.06);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1)}
-.msg-bubble.vis{opacity:1;transform:translateY(0) scale(1)}
-.msg-bubble:nth-child(1){transition-delay:.05s}
-.msg-bubble:nth-child(2){transition-delay:.15s}
-.msg-bubble:nth-child(3){transition-delay:.25s}
-.msg-bubble:nth-child(4){transition-delay:.35s}
-.msg-bubble:nth-child(5){transition-delay:.45s}
-.msg-bubble:nth-child(6){transition-delay:.55s}
+.msg-bubble{background:rgba(255,255,255,.97);border-radius:18px 18px 18px 4px;padding:18px 22px;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.06);animation:rvFadeIn .65s ease both}
+.js-rv .msg-bubble{animation:none;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1)}
+.js-rv .msg-bubble.vis{opacity:1;transform:translateY(0) scale(1)}
+.msg-bubble:nth-child(1){transition-delay:.05s;animation-delay:.1s}
+.msg-bubble:nth-child(2){transition-delay:.15s;animation-delay:.2s}
+.msg-bubble:nth-child(3){transition-delay:.25s;animation-delay:.3s}
+.msg-bubble:nth-child(4){transition-delay:.35s;animation-delay:.4s}
+.msg-bubble:nth-child(5){transition-delay:.45s;animation-delay:.5s}
+.msg-bubble:nth-child(6){transition-delay:.55s;animation-delay:.6s}
+/* Emergency fallback: if no-js stayed (JS failed completely), everything visible */
+.no-js .rv,.no-js .msg-bubble,.no-js .stats-item{opacity:1!important;transform:none!important;animation:none!important}
 .msg-name{font-size:.72rem;font-weight:700;color:var(--blue);margin-bottom:6px;letter-spacing:.02em}
 .msg-text{font-size:.85rem;color:#1a1a1a;line-height:1.6}
 @media(max-width:768px){.msg-grid{grid-template-columns:1fr}}
@@ -164,8 +167,8 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
 
 /* ═══ ABOUT ═══ */
 .about{padding:90px 0;background:var(--bg)}
-.about-grid{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:stretch}
-.about-photo{width:100%;height:100%;object-fit:cover;border-radius:var(--r);border:2px solid rgba(139,172,208,.12)}
+.about-grid{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:start}
+.about-photo{width:100%;object-fit:cover;object-position:top;border-radius:var(--r);border:2px solid rgba(139,172,208,.12);display:block}
 .about-role{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--blue);margin-bottom:14px}
 .about-stats{display:flex;gap:32px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06)}
 .about-stat-num{white-space:nowrap;font-family:var(--d);font-size:1.6rem;font-weight:900;color:var(--blue);display:block;line-height:1.1}
@@ -176,6 +179,13 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
 
 /* ═══ PRICING ═══ */
 .pricing{padding:100px 0;background:var(--bg2)}
+.timer-wrap{max-width:620px;margin:0 auto 40px;padding:24px 32px;border-radius:20px;background:rgba(139,172,208,.06);border:1px solid rgba(139,172,208,.15);text-align:center}
+.timer-label{font-size:.85rem;color:var(--fg2);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:14px}
+.timer-digits{display:flex;justify-content:center;gap:12px}
+.timer-unit{display:flex;flex-direction:column;align-items:center;min-width:60px}
+.timer-num{font-family:var(--d);font-size:2.2rem;font-weight:900;color:var(--fg);line-height:1}
+.timer-txt{font-size:.65rem;color:var(--fg3);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.timer-sep{font-family:var(--d);font-size:2rem;font-weight:300;color:var(--fg3);line-height:1;align-self:flex-start;padding-top:2px}
 .price-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:820px;margin:0 auto;align-items:start}
 .price-card{background:rgba(255,255,255,.97);border-radius:24px;padding:36px 32px;color:var(--dark);box-shadow:0 4px 40px rgba(0,0,0,.35);position:relative;z-index:2;transition:transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .7s ease,opacity .6s ease}
 .price-card.rv{animation:rvScale .65s ease both}
@@ -227,7 +237,7 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
 .faq-a p{font-size:.85rem;color:var(--dark2);line-height:1.65}
 
 /* ═══ FOOTER CTA ═══ */
-.cta-final{padding:90px 0;background:var(--bg);text-align:center}
+.cta-final{padding:90px 0 40px;background:var(--bg);text-align:center}
 .cta-final h2{font-size:clamp(1.5rem,3.5vw,2.2rem);text-transform:uppercase;margin-bottom:10px}
 .cta-final p{color:var(--fg2);margin-bottom:32px;font-size:.95rem}
 .footer-bar{padding:24px 0;text-align:center;border-top:1px solid rgba(255,255,255,.04);font-size:.75rem;color:var(--fg3)}
@@ -252,20 +262,23 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
   .mob-menu a{font-size:.9rem;color:var(--fg2);font-weight:500}
   .hero{padding:120px 0 60px;min-height:auto}
   .hero h1{font-size:2.4rem}
-  .hero-badge{display:none}
   .stats-inner{grid-template-columns:1fr}
   .stats-item:not(:last-child)::after{display:none;width:0;height:0}
   .stats-item{padding:20px;border-bottom:1px solid rgba(255,255,255,.04)}
   .audience-grid{grid-template-columns:1fr;gap:16px}
   .steps-row{grid-template-columns:1fr}
   .step-line{display:none!important}
-  .about-grid{grid-template-columns:1fr;gap:28px}
-  .about-photo{max-width:320px;height:auto;aspect-ratio:1;margin:0 auto}
+  .about-grid{grid-template-columns:1fr;gap:28px;align-items:stretch}
+  .about-photo{max-width:320px;height:auto;aspect-ratio:1;margin:0 auto;display:block}
+  .about-grid>div{width:100%;box-sizing:border-box}
+  .about-grid>div:last-child{justify-content:flex-start!important;align-items:stretch}
+  .about-stats{flex-wrap:wrap;gap:20px}
   .price-wrap{grid-template-columns:1fr}
   .price-card{padding:28px 22px}
   .price-amount{font-size:2rem}
 }
 @media(max-width:480px){
+  .hero-badge{display:none}
 }
 </style>
 </head>
@@ -279,7 +292,7 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
       <a href="#about">Обо мне</a>
       <a href="#pricing">Тарифы</a>
       <a href="#faq">FAQ</a>
-      <a href="https://t.me/m/Bo3euaYyOGIy" class="nav-cta" target="_blank">Записаться</a>
+      <a href="#pricing" class="nav-cta">Перейти к тарифам</a>
     </div>
     <label for="mob-check" class="mob-toggle" aria-label="Меню">
       <span></span><span></span><span></span>
@@ -289,11 +302,11 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
     <a href="#about">Обо мне</a>
     <a href="#pricing">Тарифы</a>
     <a href="#faq">FAQ</a>
-    <a href="https://t.me/m/Bo3euaYyOGIy" target="_blank" style="color:var(--blue);font-weight:700">Записаться →</a>
   </div>
 </nav>
 
 <!-- HERO -->
+<div class="hero-outer" style="position:relative">
 <section class="sec hero" id="hero" style="background:var(--bg)">
   <svg class="bg-arcs" style="right:-20%;top:50%;transform:translateY(-50%)" width="900" height="900" viewBox="0 0 900 900" fill="none"><circle cx="450" cy="450" r="180" stroke="rgba(255,255,255,.025)" stroke-width="60"/><circle cx="450" cy="450" r="310" stroke="rgba(255,255,255,.02)" stroke-width="80"/><circle cx="450" cy="450" r="450" stroke="rgba(255,255,255,.015)" stroke-width="100"/></svg>
   <div class="bg-glow"></div>
@@ -316,25 +329,16 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
     <g class="graph-dot graph-dot-3"><circle cx="1260" cy="220" r="5" fill="none" stroke="rgba(139,172,208,.35)" stroke-width="2"/><circle cx="1260" cy="220" r="2" fill="rgba(139,172,208,.5)"/></g>
   </svg>
   <div class="w">
-    <h1 class="rv rv-1">ЛИЧНЫЙ <span class="hl">СОЗВОН</span></h1>
-    <p class="hero-sub rv rv-2">Персональный разбор твоей ситуации за один вечер.</p>
-    <a href="https://t.me/m/Bo3euaYyOGIy" class="btn btn-w rv rv-3" target="_blank">Записаться <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="hero-sub rv rv-1" style="margin-bottom:8px;font-size:1.1rem;color:var(--blue);font-weight:700;letter-spacing:.04em;">ЛИЧНЫЙ СОЗВОН</p>
+    <h1 class="rv rv-1">КОНСУЛЬ<span class="hl">ТАЦИЯ</span></h1>
+    <p class="hero-sub rv rv-2">Получи чёткий план и ответы на все свои вопросы</p>
+    <a href="#pricing" class="btn btn-w rv rv-3">Перейти к тарифам <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
-
-<!-- STATS STRIP -->
-<div class="stats-strip">
-  <div class="stats-inner">
-    <div class="stats-item rv" data-count="4000000" data-suffix="₽+" data-format="dot">
-      <div class="stats-num">4.000.000₽+</div>
-      <div class="stats-label">выручка проектов</div>
-    </div>
-    <div class="stats-item rv" data-count="450000" data-suffix="₽+" data-format="dot">
-      <div class="stats-num">450.000₽+</div>
-      <div class="stats-label">инвестировано в знания</div>
-    </div>
-  </div>
+<div class="hero-badge hero-badge-1">+1 000 000 ₽</div>
+<div class="hero-badge hero-badge-2">+500 000 ₽</div>
 </div>
+
 
 <!-- FOR WHOM -->
 <section class="sec pain" style="background:var(--bg2)">
@@ -446,16 +450,16 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
       </div>
       <div style="display:flex;flex-direction:column;justify-content:center">
         <h3 class="rv" style="font-family:var(--d);font-size:1.5rem;font-weight:900;color:var(--fg);margin:0 0 8px">Ник Магалин</h3>
-        <div class="about-role rv">| Продюсер · помогаю экспертам и блогерам монетизировать их аудиторию</div>
+        <div class="about-role rv">Продюсер · помогаю экспертам и блогерам монетизировать их аудиторию</div>
         <div class="about-bio">
-          <p class="rv">9 лет я занимался биатлоном — входил в сборную Удмуртии и мечтал попасть на Олимпиаду. Спорт был всей моей жизнью, но в 17 лет я понял, что хочу чего-то другого. Решение далось непросто, но я ушёл.</p>
-          <p class="rv">Начал пробовать себя в разных нишах и в итоге остановился на запусках. Поначалу пытался разобраться во всём сам — написал больше <strong>150&nbsp;офферов</strong> экспертам, и ни один не захотел со мной работать. Тогда я продал свою спортивную экипировку, занял деньги у бабушки и купил обучение за <strong>250&nbsp;000&nbsp;₽</strong>. А чуть позже бросил школу за три месяца до выпуска — понимал, что буду до конца топить в запусках и точно сделаю здесь результат.</p>
-          <p class="rv">Первый запуск сделал на <strong>280&nbsp;000&nbsp;₽</strong> — и я понял, что это работает. После этого несколько месяцев работал в команде Ромы Семянникова в разных проектах — набирал опыт, связи и смотрел, как он делает запуски изнутри. Следующий свой запуск сделал уже на <strong>1&nbsp;700&nbsp;000&nbsp;₽</strong> и заработал первые <strong>500&nbsp;000&nbsp;₽</strong> чистыми. А за осень сделал <strong>3,7+&nbsp;млн&nbsp;₽</strong> выручки с двух проектов.</p>
-          <p class="rv">Я не теоретик и не наставник из прошлого века. Я действующий практик, который совсем недавно прошёл путь с самого нуля до первых хороших результатов. Вложил в обучение <strong>450&nbsp;000&nbsp;₽+</strong>, знаю, каково начинать без денег, без связей и без понимания, что делать. На личном созвоне разберу твою ситуацию и помогу выстроить конкретный план.</p>
+          <p class="rv">9 лет я занимался биатлоном — входил в сборную Удмуртии и мечтал попасть на Олимпиаду. В 17 лет решил уйти из спорта и зарабатывать на запусках.</p>
+          <p class="rv">Продал экипировку, занял деньги у бабушки и купил обучение за <strong>250&nbsp;000&nbsp;₽</strong>. Бросил школу за три месяца до выпуска. Первый запуск — <strong>280&nbsp;000&nbsp;₽</strong>.</p>
+          <p class="rv">Дальше работал подрядчиком, попал в команду Ромы Семянникова — и следующий свой запуск сделал на <strong>1&nbsp;700&nbsp;000&nbsp;₽</strong>, заработав первые <strong>500&nbsp;000&nbsp;₽</strong> чистыми за месяц. Сейчас мне 18, выручка проектов — <strong>4&nbsp;000&nbsp;000+&nbsp;₽</strong>.</p>
+          <p class="rv">Я не теоретик и не наставник из прошлого века. Я действующий практик, который совсем недавно прошёл путь с самого нуля до первых хороших результатов.</p>
         </div>
         <div class="about-stats rv">
-          <div class="about-stat"><span class="about-stat-num">4.000.000₽+</span><span class="about-stat-label">выручка проектов</span></div>
-          <div class="about-stat"><span class="about-stat-num">450.000₽+</span><span class="about-stat-label">вложено в знания</span></div>
+          <div class="about-stat stats-item" data-count="4000000" data-suffix="₽+" data-format="dot"><span class="about-stat-num stats-num">4.000.000₽+</span><span class="about-stat-label">выручка проектов</span></div>
+          <div class="about-stat stats-item" data-count="450000" data-suffix="₽+" data-format="dot"><span class="about-stat-num stats-num">450.000₽+</span><span class="about-stat-label">вложено в знания</span></div>
         </div>
       </div>
     </div>
@@ -472,19 +476,21 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
     <div class="price-wrap">
       <!-- Тариф 1 -->
       <div class="price-card rv">
-        <div style="font-family:var(--d);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--blue);margin-bottom:16px">Тариф 1</div>
+        <div style="font-family:var(--d);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--blue);margin-bottom:16px">Premier</div>
         <div class="price-top">
           <span class="price-amount">6 900 ₽</span>
         </div>
 
         <div class="price-list">
-          <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Разбор твоей ситуации на личном созвоне</div>
+          <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Личный созвон до 2-х часов</div>
+          <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Разбор твоей ситуации</div>
           <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Материалы и шаблоны под твой запрос</div>
           <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Ответы на все вопросы</div>
           <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Пошаговый план действий</div>
         </div>
         <div class="price-cta">
-          <a href="https://t.me/m/Bo3euaYyOGIy" class="btn btn-d" target="_blank" style="width:100%;justify-content:center">Записаться <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://t.me/m/Bo3euaYyOGIy" class="btn btn-d" target="_blank" style="width:100%;justify-content:center">Купить <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://t.me/m/VS62egrjODVi" class="btn" target="_blank" style="width:100%;justify-content:center;margin-top:10px;background:transparent;border:1px solid rgba(139,172,208,.4);color:var(--blue)">Задать вопрос в чате <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
       <!-- VIP -->
@@ -501,12 +507,21 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
           <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Ответы на все вопросы</div>
           <div class="price-item"><div class="price-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Пошаговый план действий</div>
           <div class="price-item" style="font-weight:600;color:var(--fg)"><div class="price-check" style="background:rgba(139,172,208,.25)"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>7 дней поддержки в чате</div>
-          <div class="price-item" style="font-weight:600;color:var(--fg)"><div class="price-check" style="background:rgba(139,172,208,.25)"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 4" stroke="#8BACD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Ответы на вопросы после созвона</div>
         </div>
         <div class="price-cta">
-          <a href="https://t.me/m/I-k1HsOKMzUy" class="btn btn-b" target="_blank" style="width:100%;justify-content:center">Записаться <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-
+          <a href="https://t.me/m/I-k1HsOKMzUy" class="btn btn-b" target="_blank" style="width:100%;justify-content:center">Купить <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://t.me/m/VS62egrjODVi" class="btn" target="_blank" style="width:100%;justify-content:center;margin-top:10px;background:transparent;border:1px solid rgba(139,172,208,.4);color:var(--blue)">Задать вопрос в чате <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
+      </div>
+    </div>
+    <div class="timer-wrap rv" style="margin-top:40px">
+      <div class="timer-label">Повышение цен через</div>
+      <div class="timer-digits" id="priceTimer">
+        <div class="timer-unit"><span class="timer-num" id="t-hours">00</span><span class="timer-txt">часов</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-unit"><span class="timer-num" id="t-mins">00</span><span class="timer-txt">минут</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-unit"><span class="timer-num" id="t-secs">00</span><span class="timer-txt">секунд</span></div>
       </div>
     </div>
   </div>
@@ -540,44 +555,43 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
   <div class="w">
     <h2 class="rv">Хватит <span class="hl">сомневаться.</span></h2>
     <p class="rv">Получи план и начни действовать.</p>
-    <a href="https://t.me/m/Bo3euaYyOGIy" class="btn btn-w rv" target="_blank">Написать в Telegram <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.53 8.15l-1.84 8.66c-.13.6-.5.75-.99.47l-2.75-2.03-1.33 1.28c-.15.15-.27.27-.55.27l.2-2.8 5.1-4.6c.22-.2-.05-.3-.34-.13l-6.31 3.98-2.72-.85c-.59-.18-.6-.59.12-.88l10.63-4.1c.49-.18.92.12.76.88z"/></svg></a>
   </div>
 </section>
 
-<div class="footer-bar"><div class="w">&copy; 2026 Ник Магалин</div></div>
+<div class="footer-bar"><div class="w">&copy; 2026 Nik Magalin</div></div>
 
 <script>
 (function(){
-  // ═══ TELEGRAM MINI APP INIT ═══
-  if (window.Telegram && window.Telegram.WebApp) {
+  /* ═══ TELEGRAM MINI APP INIT ═══ */
+  var isTelegram = !!(window.Telegram && window.Telegram.WebApp);
+  if (isTelegram) {
     var tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-    try {
-      tg.setHeaderColor('#111114');
-      tg.setBackgroundColor('#111114');
-    } catch(e) {}
-    // Let Telegram's own back/close button + external link handling take over
-    document.querySelectorAll('a[href^="https://t.me/"]').forEach(function(a){
-      a.addEventListener('click', function(ev){
-        ev.preventDefault();
-        tg.openTelegramLink(a.getAttribute('href'));
-      });
-    });
-  }
-
-  // ═══ MOBILE MENU ═══
-  // CSS checkbox handles open/close; JS just closes on link tap
-  var mobCheck = document.getElementById('mob-check');
-  var mobMenu = document.getElementById('mobmenu');
-  if (mobMenu) {
-    var links = mobMenu.querySelectorAll('a');
-    for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener('click', function(){ if(mobCheck) mobCheck.checked=false; });
+    try { tg.ready(); } catch(e) {}
+    try { tg.expand(); } catch(e) {}
+    try { tg.setHeaderColor('#111114'); tg.setBackgroundColor('#111114'); } catch(e) {}
+    var tgLinks = document.querySelectorAll('a[href^="https://t.me/"]');
+    for (var ti = 0; ti < tgLinks.length; ti++) {
+      (function(a){
+        a.addEventListener('click', function(ev){
+          ev.preventDefault();
+          try { tg.openTelegramLink(a.getAttribute('href')); } catch(e) { window.open(a.getAttribute('href'), '_blank'); }
+        });
+      })(tgLinks[ti]);
     }
   }
 
-  // ═══ STATS COUNTER ═══
+  /* ═══ MOBILE MENU ═══ */
+  var mobCheck = document.getElementById('mob-check');
+  var mobMenu = document.getElementById('mobmenu');
+  if (mobMenu) {
+    var mlinks = mobMenu.querySelectorAll('a');
+    for (var i = 0; i < mlinks.length; i++) {
+      mlinks[i].addEventListener('click', function(){ if(mobCheck) mobCheck.checked=false; });
+    }
+  }
+
+  /* ═══ STATS COUNTER ═══ */
+  var rAF = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
   function formatNum(n, fmt) {
     var s = n.toString();
     if (fmt === 'dot') return s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -590,29 +604,30 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
     var parent = el.parentElement;
     if (!parent) return;
     var target = parseInt(parent.getAttribute('data-count'), 10);
-    if (isNaN(target)) return;
+    if (isNaN(target) || target === 0) return;
     var suffix = parent.getAttribute('data-suffix') || '';
     var fmt = parent.getAttribute('data-format') || '';
     var duration = 1800;
-    // Use Date.now() as fallback for performance.now()
-    var perfNow = (typeof performance !== 'undefined' && performance.now) ? function(){ return performance.now(); } : function(){ return Date.now(); };
-    var rAF = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
-    var start = perfNow();
+    var start = Date.now();
     function step() {
-      var now = perfNow();
-      var progress = Math.min((now - start) / duration, 1);
+      var progress = Math.min((Date.now() - start) / duration, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
-      var current = Math.floor(eased * target);
-      el.textContent = formatNum(current, fmt) + suffix;
+      el.textContent = formatNum(Math.floor(eased * target), fmt) + suffix;
       if (progress < 1) rAF(step);
       else el.textContent = formatNum(target, fmt) + suffix;
     }
     rAF(step);
   }
 
-  // ═══ REVEAL SYSTEM ═══
-  // CSS handles base animations. JS upgrades to scroll-triggered if possible.
+  /* ═══ REVEAL SYSTEM — TRIPLE FALLBACK (no env detection) ═══ */
+  /*
+   * Runs IntersectionObserver AND periodic viewport scan SIMULTANEOUSLY.
+   * Normal browsers: IO reveals elements instantly on scroll.
+   * Telegram WebView / broken IO: periodic scan catches it within 250ms.
+   * Nuclear fallback: after 8 seconds, force-reveal everything remaining.
+   */
   function revealEl(el) {
+    if (el.classList.contains('vis')) return;
     el.classList.add('vis');
     if (el.classList.contains('stats-item')) {
       var numEl = el.querySelector('.stats-num');
@@ -620,54 +635,165 @@ h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.08;letter-spacing:-.
     }
   }
 
-  // Enable JS-driven reveal (overrides CSS animations)
+  function getViewH() {
+    return window.innerHeight || document.documentElement.clientHeight
+      || document.body.clientHeight || screen.height || 800;
+  }
+
+  function isInView(el) {
+    try {
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0 && r.top === 0 && r.left === 0) return true;
+      return r.top < getViewH() + 80;
+    } catch(e) { return true; }
+  }
+
+  var allRv;
   try {
     document.documentElement.classList.add('js-rv');
-    // Reset counter text to 0 for animation
+
     var nums = document.querySelectorAll('.stats-num');
     for (var i = 0; i < nums.length; i++) nums[i].textContent = '0';
 
-    if ('IntersectionObserver' in window && typeof IntersectionObserver === 'function') {
-      var obs = new IntersectionObserver(function(entries){
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting) {
-            revealEl(entries[i].target);
-            obs.unobserve(entries[i].target);
+    allRv = document.querySelectorAll('.rv, .msg-rv, .msg-bubble, .stats-item');
+
+    /* ── Method A: IntersectionObserver ── */
+    if ('IntersectionObserver' in window) {
+      try {
+        var obs = new IntersectionObserver(function(entries){
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              revealEl(entries[i].target);
+              obs.unobserve(entries[i].target);
+            }
           }
-        }
-      }, {threshold: 0.01, rootMargin: '0px 0px 80px 0px'});
-      var els = document.querySelectorAll('.rv, .msg-rv, .stats-item');
-      for (var i = 0; i < els.length; i++) obs.observe(els[i]);
-    } else {
-      // Fallback: scroll-based reveal
-      var allRv = document.querySelectorAll('.rv, .msg-rv, .stats-item');
-      function checkScroll() {
-        var wh = window.innerHeight || document.documentElement.clientHeight;
-        for (var j = 0; j < allRv.length; j++) {
-          if (!allRv[j].classList.contains('vis')) {
-            var rect = allRv[j].getBoundingClientRect();
-            if (rect.top < wh + 80) revealEl(allRv[j]);
-          }
+        }, {threshold: 0.01, rootMargin: '0px 0px 80px 0px'});
+        for (var i = 0; i < allRv.length; i++) obs.observe(allRv[i]);
+      } catch(e) {}
+    }
+
+    /* ── Method B: Periodic viewport scan ── */
+    function scanViewport() {
+      for (var j = 0; j < allRv.length; j++) {
+        if (!allRv[j].classList.contains('vis') && isInView(allRv[j])) {
+          revealEl(allRv[j]);
         }
       }
-      checkScroll();
-      window.addEventListener('scroll', checkScroll, {passive: true});
     }
+
+    scanViewport();
+    setTimeout(scanViewport, 100);
+    setTimeout(scanViewport, 300);
+    setTimeout(scanViewport, 600);
+
+    var scanCount = 0;
+    var scanTimer = setInterval(function(){
+      scanViewport();
+      scanCount++;
+      if (scanCount >= 32) {
+        for (var j = 0; j < allRv.length; j++) revealEl(allRv[j]);
+      }
+      if (scanCount >= 60) clearInterval(scanTimer);
+    }, 250);
+
+    /* ── Method C: Scroll / touch / resize listeners ── */
+    var scrollThrottle = null;
+    function onScrollReveal() {
+      if (scrollThrottle) return;
+      scrollThrottle = setTimeout(function(){
+        scrollThrottle = null;
+        scanViewport();
+      }, 50);
+    }
+    window.addEventListener('scroll', onScrollReveal, {passive: true});
+    window.addEventListener('touchmove', onScrollReveal, {passive: true});
+    window.addEventListener('resize', scanViewport, {passive: true});
+
   } catch(e) {
-    // JS reveal failed — CSS animations already handle it
     document.documentElement.classList.remove('js-rv');
+    allRv = document.querySelectorAll('.rv, .msg-rv, .msg-bubble, .stats-item');
+    for (var z = 0; z < allRv.length; z++) {
+      allRv[z].style.opacity = '1';
+      allRv[z].style.transform = 'none';
+    }
+    var statsItems = document.querySelectorAll('.stats-item');
+    for (var si = 0; si < statsItems.length; si++) {
+      var numEl = statsItems[si].querySelector('.stats-num');
+      if (numEl) {
+        var t = parseInt(statsItems[si].getAttribute('data-count'), 10);
+        var su = statsItems[si].getAttribute('data-suffix') || '';
+        var fm = statsItems[si].getAttribute('data-format') || '';
+        if (!isNaN(t)) numEl.textContent = formatNum(t, fm) + su;
+      }
+    }
   }
 
-  // ═══ NAV SCROLL ═══
-  function onScroll() {
+  /* ═══ NAV SCROLL ═══ */
+  function onNavScroll() {
     var n = document.getElementById('nav');
     if (n) {
-      if (window.scrollY > 50 || window.pageYOffset > 50) n.classList.add('sc');
-      else n.classList.remove('sc');
+      var s = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (s > 50) n.classList.add('sc'); else n.classList.remove('sc');
     }
   }
-  window.addEventListener('scroll', onScroll, {passive: true});
-  document.addEventListener('touchmove', function(){ setTimeout(onScroll, 50); }, {passive: true});
+  window.addEventListener('scroll', onNavScroll, {passive: true});
+  document.addEventListener('touchmove', function(){ setTimeout(onNavScroll, 50); }, {passive: true});
+})();
+
+/* ═══ PRICE TIMER ═══ */
+(function(){
+  var deadline = new Date('2026-11-30T15:00:00Z').getTime();
+  var hEl = document.getElementById('t-hours');
+  var mEl = document.getElementById('t-mins');
+  var sEl = document.getElementById('t-secs');
+  var wrap = document.querySelector('.timer-wrap');
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+  function tick(){
+    var diff = deadline - Date.now();
+    if (diff <= 0) {
+      if (wrap) wrap.innerHTML = '<div class="timer-label">Цены повышены</div>';
+      return;
+    }
+    var h = Math.floor(diff / 3600000); diff %= 3600000;
+    var m = Math.floor(diff / 60000); diff %= 60000;
+    var s = Math.floor(diff / 1000);
+    if (hEl) hEl.textContent = pad(h);
+    if (mEl) mEl.textContent = pad(m);
+    if (sEl) sEl.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+(function(){
+  function offsetTopRel(el, ancestor){
+    var top = 0;
+    while(el && el !== ancestor){
+      top += el.offsetTop;
+      el = el.offsetParent;
+    }
+    return top;
+  }
+  function syncAboutPhotoHeight(){
+    var photo = document.querySelector('.about-photo');
+    var stats = document.querySelector('.about-stats');
+    var section = document.getElementById('about');
+    if(!photo || !stats || !section) return;
+    if(window.innerWidth <= 768){
+      photo.style.height = '';
+      return;
+    }
+    var photoTop = offsetTopRel(photo, section);
+    var statsBottom = offsetTopRel(stats, section) + stats.offsetHeight;
+    var h = statsBottom - photoTop;
+    if(h > 0) photo.style.height = h + 'px';
+  }
+  window.addEventListener('load', syncAboutPhotoHeight);
+  window.addEventListener('resize', syncAboutPhotoHeight);
+  syncAboutPhotoHeight();
+  setTimeout(syncAboutPhotoHeight, 300);
+  setTimeout(syncAboutPhotoHeight, 900);
+  setTimeout(syncAboutPhotoHeight, 2000);
 })();
 </script>
 </body>
